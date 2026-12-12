@@ -82,6 +82,8 @@ SETTING_DEFAULTS: dict[str, str] = {
     "TICKET_REPORT_PING_ROLE_ID": "0",
     "TICKET_ADMIN_PING_ROLE_ID": "0",
     "TICKET_DISPUTE_PING_ROLE_ID": "0",
+    "TICKET_CUSTOM_ROLE_PING_ROLE_ID": "0",
+    "TICKET_AFFILIATE_PING_ROLE_ID": "0",
     "TICKET_OTHER_PING_ROLE_ID": "0",
     "LOG_MODERATION_THREAD_ID": "0",
     "LOG_SERVER_MANAGEMENT_THREAD_ID": "0",
@@ -110,6 +112,7 @@ SETTING_DEFAULTS: dict[str, str] = {
     "SAVANNA_ROLE_ID": "0",
     "SWAMP_ROLE_ID": "0",
     "CHERRY_ROLE_ID": "0",
+    "MEADOWS_ROLE_ID": "0",
 }
 
 SETTING_DESCRIPTIONS: dict[str, str] = {
@@ -137,6 +140,8 @@ SETTING_DESCRIPTIONS: dict[str, str] = {
     "TICKET_REPORT_PING_ROLE_ID": "Role ID pinged for Report tickets.",
     "TICKET_ADMIN_PING_ROLE_ID": "Role ID pinged for Admin tickets.",
     "TICKET_DISPUTE_PING_ROLE_ID": "Role ID pinged for Dispute tickets.",
+    "TICKET_CUSTOM_ROLE_PING_ROLE_ID": "Role ID pinged for Custom Role tickets.",
+    "TICKET_AFFILIATE_PING_ROLE_ID": "Role ID pinged for Affiliate Server tickets.",
     "TICKET_OTHER_PING_ROLE_ID": "Role ID pinged for Other tickets.",
     "NATION_SELECTOR_LOG_THREAD_ID": "Thread/channel ID for nation selector logs.",
     "PLAINS_ROLE_ID": "Discord role ID for the Plains nation.",
@@ -151,6 +156,7 @@ SETTING_DESCRIPTIONS: dict[str, str] = {
     "SAVANNA_ROLE_ID": "Discord role ID for the Savanna nation.",
     "SWAMP_ROLE_ID": "Discord role ID for the Swamp nation.",
     "CHERRY_ROLE_ID": "Discord role ID for the Cherry nation.",
+    "MEADOWS_ROLE_ID": "Discord role ID for the Meadows nation.",
     "SWEARS_FILE": "File path for flagged message terms.",
     "FLAGGED_MESSAGE_REGEX": "Optional regex for flagged-message logging.",
 }
@@ -178,6 +184,8 @@ ENV_MIGRATIONS: dict[str, tuple[str, ...]] = {
     "TICKET_REPORT_PING_ROLE_ID": ("TICKET_REPORT_PING_ROLE_ID",),
     "TICKET_ADMIN_PING_ROLE_ID": ("TICKET_ADMIN_PING_ROLE_ID",),
     "TICKET_DISPUTE_PING_ROLE_ID": ("TICKET_DISPUTE_PING_ROLE_ID",),
+    "TICKET_CUSTOM_ROLE_PING_ROLE_ID": ("TICKET_CUSTOM_ROLE_PING_ROLE_ID",),
+    "TICKET_AFFILIATE_PING_ROLE_ID": ("TICKET_AFFILIATE_PING_ROLE_ID",),
     "TICKET_OTHER_PING_ROLE_ID": ("TICKET_OTHER_PING_ROLE_ID",),
     "LOGGED_GUILD_IDS": ("LOGGED_GUILD_IDS",),
     "PRIMARY_JOIN_ROLE_ID": ("PRIMARY_JOIN_ROLE_ID",),
@@ -208,6 +216,7 @@ ENV_MIGRATIONS: dict[str, tuple[str, ...]] = {
     "SAVANNA_ROLE_ID": ("SAVANNA_ROLE_ID",),
     "SWAMP_ROLE_ID": ("SWAMP_ROLE_ID",),
     "CHERRY_ROLE_ID": ("CHERRY_ROLE_ID",),
+    "MEADOWS_ROLE_ID": ("MEADOWS_ROLE_ID",),
 }
 
 
@@ -392,6 +401,8 @@ def reload_settings() -> None:
     global TICKET_REPORT_PING_ROLE_ID
     global TICKET_ADMIN_PING_ROLE_ID
     global TICKET_DISPUTE_PING_ROLE_ID
+    global TICKET_CUSTOM_ROLE_PING_ROLE_ID
+    global TICKET_AFFILIATE_PING_ROLE_ID
     global TICKET_OTHER_PING_ROLE_ID
     global LOG_MODERATION_THREAD_ID
     global LOG_SERVER_MANAGEMENT_THREAD_ID
@@ -418,6 +429,7 @@ def reload_settings() -> None:
     global SAVANNA_ROLE_ID
     global SWAMP_ROLE_ID
     global CHERRY_ROLE_ID
+    global MEADOWS_ROLE_ID
     global SWEARS_FILE
     global FLAGGED_MESSAGE_REGEX
     global SYNC_GUILD_IDS
@@ -447,6 +459,8 @@ def reload_settings() -> None:
     TICKET_REPORT_PING_ROLE_ID = _int_setting("TICKET_REPORT_PING_ROLE_ID")
     TICKET_ADMIN_PING_ROLE_ID = _int_setting("TICKET_ADMIN_PING_ROLE_ID")
     TICKET_DISPUTE_PING_ROLE_ID = _int_setting("TICKET_DISPUTE_PING_ROLE_ID")
+    TICKET_CUSTOM_ROLE_PING_ROLE_ID = _int_setting("TICKET_CUSTOM_ROLE_PING_ROLE_ID")
+    TICKET_AFFILIATE_PING_ROLE_ID = _int_setting("TICKET_AFFILIATE_PING_ROLE_ID")
     TICKET_OTHER_PING_ROLE_ID = _int_setting("TICKET_OTHER_PING_ROLE_ID")
     LOG_MODERATION_THREAD_ID = _int_setting("LOG_MODERATION_THREAD_ID")
     LOG_SERVER_MANAGEMENT_THREAD_ID = _int_setting("LOG_SERVER_MANAGEMENT_THREAD_ID")
@@ -473,6 +487,7 @@ def reload_settings() -> None:
     SAVANNA_ROLE_ID = _int_setting("SAVANNA_ROLE_ID")
     SWAMP_ROLE_ID = _int_setting("SWAMP_ROLE_ID")
     CHERRY_ROLE_ID = _int_setting("CHERRY_ROLE_ID")
+    MEADOWS_ROLE_ID = _int_setting("MEADOWS_ROLE_ID")
     SWEARS_FILE = get_setting("SWEARS_FILE")
     FLAGGED_MESSAGE_REGEX = get_setting("FLAGGED_MESSAGE_REGEX").strip()
 
