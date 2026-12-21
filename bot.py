@@ -22,6 +22,7 @@ CORE_COGS = [
     "cogs.affiliate_owner",
     "cogs.giveaway",
     "cogs.lockdown",
+    "cogs.sticky",
 ]
 
 OPTIONAL_COGS = []
